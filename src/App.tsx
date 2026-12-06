@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Invisible } from './games/Invisible';
 import { GameLayout } from './components/GameLayout';
 import { HomeScreen } from './games/Home/HomeScreen';
 import { WheelGame } from './games/Wheel/WheelGame';
@@ -24,9 +26,8 @@ function AppShell() {
 }
 
 export default function App() {
-  return (
-    <SoundProvider>
-      <AppShell />
-    </SoundProvider>
-  );
+  const [event, setEvent] = useState<'home' | 'taller' | 'invisible'>('home');
+  if (event === 'invisible') return <Invisible onExit={() => setEvent('home')} />;
+  if (event === 'taller') return <SoundProvider><AppShell /><button className="ri-back-old" onClick={() => setEvent('home')}>← Encuentros</button></SoundProvider>;
+  return <div className="ri"><main className="ri-home"><h1>Encuentros musicales</h1><div className="ri-choices"><button onClick={() => setEvent('taller')}><span>♫</span>Juntadas Taller de Canto</button><button onClick={() => setEvent('invisible')}><span>✦</span>Reuniones Invisibles<small>Una noche cuidadosamente improvisada</small></button></div></main></div>;
 }
