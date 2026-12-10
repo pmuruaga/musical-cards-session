@@ -6,14 +6,15 @@ const tarot = [
  ['El Ermitaño','Si viajaras a una isla desierta, ¿qué tres discos llevarías?','☾'],
  ['La Estrella','¿Qué canción te gustaría que descubrieran las próximas generaciones?','★'],
  ['La Rueda de la Fortuna','¿Qué canción te transporta a otra época? Contanos cuál.','◎'],
- ['El Mundo','¿Qué música de otro país te gustaría descubrir en vivo?','◉'],
+ ['El Emperador — Música de película','El tarot te invita a viajar por la historia del cine. ¿Qué canción o banda sonora te hace recordar inmediatamente una película? Te animas a tararear un poquito y que todos adivinamos de que peli se trata?...','♛'],
  ['El Sol','¿Qué canción siempre te pone de buen humor?','☀'],
  ['La Luna','¿Qué canción elegirías para musicalizar una noche como esta?','☽'],
  ['El Carro','¿Qué canción no puede faltar en un viaje por carretera?','➶'],
  ['La Templanza','¿Qué dos artistas de estilos diferentes te gustaría escuchar juntos?','♫'],
  ['Los Enamorados','¿Cuál te parece la canción romántica más linda de todos los tiempos?','♡'],
  ['El Juicio','¿Qué canción merecería volver a sonar en todas las radios?','♬'],
- ['La Sacerdotisa','¿Qué disco recomendarías escuchar de principio a fin?','✧'],
+ ['El Loco — Publicidad inolvidable','Hay canciones que elegimos escuchar y otras que se instalaron en nuestra memoria sin pedir permiso. ¿Recordás algún jingle de una publicidad que todavía puedas cantar? Compartilo con nosotros.','✧'],
+ ['La Justicia — Versiones imposibles','Si pudieras elegir a un artista para que interprete una canción completamente ajena a su estilo musical, ¿qué combinación harías? Por ejemplo, Mercedes Sosa cantando una canción de Queen...','⚖'],
 ];
 const wheel = [
  ['Karaoke','Elegí una canción conocida y cantá un estribillo.'],
@@ -22,8 +23,8 @@ const wheel = [
  ['Al piano','Pedile al pianista que te acompañe en una canción que conozcas.'],
  ['Vinilo sorpresa','Elegí un vinilo disponible y presentalo como un locutor de radio.'],
  ['Canción inesperada','Cantá una canción conocida como si fuera una balada romántica.'],
- ['Escena épica','Tarareá música épica para una acción cotidiana, como preparar un mate.'],
- ['Banda imaginaria','Inventá un nombre gracioso para una banda y presentala como locutor.'],
+ ['Karaoke a dúo — Duelo musical','Elegí a un voluntario y juntos interpreten una canción a dúo. No importa tanto la afinación como la interpretación.'],
+ ['Karaoke colectivo — Todos al estribillo','Elegí una canción popular, comenzá a cantarla e invitá a todo el público a sumarse en el estribillo.'],
  ['Adiviná el tema','Tarareá una canción conocida para que el público la adivine.'],
  ['Ritmo colectivo','Marcá un ritmo sencillo con palmas e invitá al público a seguirlo.'],
  ['Director musical','Elegí una canción y dirigí con gestos al público o a los músicos.'],
@@ -64,7 +65,7 @@ export function Invisible({onExit}:{onExit:()=>void}) {
  <h1>{mode==='tarot'?'Tarot Musical':'Ruleta Musical'}</h1>
  <section className="ri-draw"><div><label>Desde <input type="number" value={from} disabled={busy||used.length>0} onChange={e=>setFrom(e.target.value)}/></label><label>Hasta <input type="number" value={to} disabled={busy||used.length>0} onChange={e=>setTo(e.target.value)}/></label></div><button disabled={busy||!remaining.length||(selected!==null&&!result)} onClick={drawNumber}>Sortear participante</button><strong aria-live="polite">{number===null?'—':number}</strong><button className="ri-secondary" disabled={busy} onClick={()=>{if(window.confirm('¿Reiniciar el sorteo de participantes?')){setUsed([]);setNumber(null);setSelected(null);setResult(null);}}}>Reiniciar</button></section>
  <div className="ri-stage">
- {mode==='wheel'&&<div className="ri-wheel-wrap"><div className="ri-pointer"/><div className="ri-wheel" style={{transform:'rotate('+rotation+'deg)',background:'conic-gradient('+wheel.map((_,i)=>['#243d3c','#8b392c','#34536c','#66502b'][i%4]+' '+i*30+'deg '+(i+1)*30+'deg').join(',')+')'}}>{wheel.map(([name],i)=><span key={name} style={{transform:'rotate('+((i+.5)*30)+'deg)'}}>{name}</span>)}</div></div>}
+ {mode==='wheel'&&<div className="ri-wheel-wrap"><div className="ri-pointer"/><div className="ri-wheel" style={{transform:'rotate('+rotation+'deg)',background:'conic-gradient('+wheel.map((_,i)=>['#243d3c','#8b392c','#34536c','#66502b'][i%4]+' '+i*30+'deg '+(i+1)*30+'deg').join(',')+')'}}>{wheel.map(([name],i)=><span key={name} style={{transform:'rotate('+((i+.5)*30)+'deg)'}}>{i===6?'Karaoke a dúo':i===7?'Karaoke colectivo':name}</span>)}</div></div>}
  {(mode==='tarot'||selected!==null)&&<article className={'ri-card '+(busy?'ri-shuffle':'')} aria-live="polite"><div className="ri-card-ornament" aria-hidden="true">✦ ───── ✧ ───── ✦</div><div className="ri-symbol">{selected===null?'✦':mode==='tarot'?tarot[selected][2]:'♫'}</div><h2>{selected===null?'El destino musical':entries[selected][0]}</h2><p>{selected===null?'Una carta, una historia.':entries[selected][1]}</p><div className="ri-card-ornament" aria-hidden="true">✦ ───── ✧ ───── ✦</div></article>}
  </div>
  <div className="ri-actions"><button disabled={busy||number===null||selected!==null} onClick={draw}>{busy?'Eligiendo…':mode==='tarot'?'Sacar carta':'Girar ruleta'}</button>{selected!==null&&!result&&<><button onClick={()=>setResult('Desafío logrado')}>✓ Desafío logrado</button><button onClick={()=>setResult('Desafío no logrado')}>Desafío no logrado</button></>}{result&&<strong role="status">{result}</strong>}</div>
